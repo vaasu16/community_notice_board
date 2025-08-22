@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Community Notice Board</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f4f7f9;
+      color: #333;
+    }
+    header {
+      background: #2c3e50;
+      color: white;
+      padding: 1rem;
+      text-align: center;
+    }
+    nav ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      background: #34495e;
+    }
+    nav ul li {
+      margin: 0;
+    }
+    nav ul li a {
+      display: block;
+      padding: 1rem;
+      color: white;
+      text-decoration: none;
+    }
+    nav ul li a:hover, .active {
+      background: #1abc9c;
+    }
+    main {
+      padding: 20px;
+    }
+    .container {
+      max-width: 900px;
+      margin: auto;
+    }
+    .card {
+      background: white;
+      padding: 15px;
+      margin: 15px 0;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 15px;
+    }
+    .hidden { display: none; }
+    footer {
+      text-align: center;
+      background: #2c3e50;
+      color: white;
+      padding: 1rem;
+      margin-top: 20px;
+    }
+    /* Admin panel */
+    #adminPanel input, #adminPanel textarea, #loginPanel input {
+      width: 100%;
+      padding: 8px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    #adminPanel button, #loginPanel button {
+      background: #1abc9c;
+      border: none;
+      color: white;
+      padding: 10px;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+    #adminPanel button:hover, #loginPanel button:hover {
+      background: #16a085;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Community Notice Board</h1>
+    <nav>
+      <ul>
+        <li><a href="#" class="active" onclick="showPage('home')">Home</a></li>
+        <li><a href="#" onclick="showPage('announcements')">Announcements</a></li>
+        <li><a href="#" onclick="showPage('events')">Events</a></li>
+        <li><a href="#" onclick="showPage('contacts')">Important Contacts</a></li>
+        <li><a href="#" onclick="showPage('adminLogin')">Admin</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 🏠 HOME PAGE -->
+    <div id="home" class="container page">
+      <h2>Welcome</h2>
+      <p>This is the official digital notice board for our community. Stay updated with the latest announcements, upcoming events, and important contacts.</p>
+      
+      <h3>Community Highlights</h3>
+      <div class="grid">
+        <div class="card">
+          <h4>🌳 New Park Benches</h4>
+          <p>5 new benches have been installed in the park for evening relaxation.</p>
+        </div>
+        <div class="card">
+          <h4>🧹 Cleanliness Drive</h4>
+          <p>Over 50 residents joined last Sunday’s drive to clean our surroundings.</p>
+        </div>
+        <div class="card">
+          <h4>📚 Library Update</h4>
+          <p>200 new books have been added to the community library.</p>
+        </div>
+      </div>
+
+      <h3>Quick Contacts</h3>
+      <div class="grid">
+        <div class="card"><strong>Security Guard:</strong> Ramesh – 📞 9876543210</div>
+        <div class="card"><strong>Electrician:</strong> Ravi – 📞 9123456780</div>
+        <div class="card"><strong>Plumber:</strong> Suresh – 📞 9988776655</div>
+      </div>
+
+      <h3>Recent Updates</h3>
+      <div class="card">
+        <p>🏠 Painting work in Block A will start from next week.</p>
+      </div>
+      <div class="card">
+        <p>🚗 New parking stickers will be distributed to residents on 25th August.</p>
+      </div>
+    </div>
+
+    <!-- ANNOUNCEMENTS -->
+    <div id="announcements" class="container page hidden">
+      <h2>Announcements</h2>
+      <div id="announcementsList">
+        <div class="card"><h3>Water Supply Interruption</h3><p>Water will be unavailable on 23rd August from 9 AM - 2 PM.</p></div>
+      </div>
+    </div>
+
+    <!-- EVENTS -->
+    <div id="events" class="container page hidden">
+      <h2>Upcoming Events</h2>
+      <div id="eventsList">
+        <div class="card"><h3>Community Clean-Up</h3><p>Join us on 28th August for a community clean-up drive.</p></div>
+      </div>
+    </div>
+
+    <!-- CONTACTS -->
+    <div id="contacts" class="container page hidden">
+      <h2>Important Contacts</h2>
+      <div class="card"><strong>Emergency: </strong> 100</div>
+      <div class="card"><strong>Fire Station: </strong> 101</div>
+      <div class="card"><strong>Electrician (Ravi): </strong> 9876543210</div>
+      <div class="card"><strong>Plumber (Amit): </strong> 9876501234</div>
+    </div>
+
+    <!-- ADMIN LOGIN -->
+    <div id="adminLogin" class="container page hidden">
+      <h2>Admin Login</h2>
+      <div id="loginPanel">
+        <input type="text" id="adminUser" placeholder="Username">
+        <input type="password" id="adminPass" placeholder="Password">
+        <button onclick="checkLogin()">Login</button>
+      </div>
+    </div>
+
+    <!-- ADMIN PANEL -->
+    <div id="adminPanel" class="container page hidden">
+      <h2>Admin Panel</h2>
+      <h3>Add Announcement</h3>
+      <input type="text" id="newAnnouncementTitle" placeholder="Title">
+      <textarea id="newAnnouncementText" placeholder="Details"></textarea>
+      <button onclick="addAnnouncement()">Add Announcement</button>
+
+      <h3>Add Event</h3>
+      <input type="text" id="newEventTitle" placeholder="Event Title">
+      <textarea id="newEventText" placeholder="Event Details"></textarea>
+      <button onclick="addEvent()">Add Event</button>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Community Notice Board</p>
+  </footer>
+
+  <script>
+    function showPage(pageId) {
+      document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
+      document.getElementById(pageId).classList.remove('hidden');
+      document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+      event.target.classList.add('active');
+    }
+
+    function checkLogin() {
+      let user = document.getElementById("adminUser").value;
+      let pass = document.getElementById("adminPass").value;
+      if(user === "admin" && pass === "1234"){
+        showPage('adminPanel');
+      } else {
+        alert("Invalid credentials! Try admin / 1234");
+      }
+    }
+
+    function addAnnouncement() {
+      let title = document.getElementById("newAnnouncementTitle").value;
+      let text = document.getElementById("newAnnouncementText").value;
+      if(title && text){
+        let div = document.createElement("div");
+        div.className = "card";
+        div.innerHTML = `<h3>${title}</h3><p>${text}</p>`;
+        document.getElementById("announcementsList").appendChild(div);
+        alert("Announcement added!");
+      }
+    }
+
+    function addEvent() {
+      let title = document.getElementById("newEventTitle").value;
+      let text = document.getElementById("newEventText").value;
+      if(title && text){
+        let div = document.createElement("div");
+        div.className = "card";
+        div.innerHTML = `<h3>${title}</h3><p>${text}</p>`;
+        document.getElementById("eventsList").appendChild(div);
+        alert("Event added!");
+      }
+    }
+  </script>
+</body>
+</html>
+
+
+
